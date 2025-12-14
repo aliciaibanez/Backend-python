@@ -1,0 +1,26 @@
+El acceso a una API REST se realiza a través de las vistas.
+Views.py
+	from django.http import HttpResponse
+from django.shortcuts import render
+
+def hello(request):
+    return HttpResponse("<h1>Hello, world!</h1>")
+
+def about(request):
+    return HttpResponse("<About Page</h1> \
+        <p> This is the about page of our Django application.</p>")
+    
+urls.py // Trae la ruta sin nada con un método, y el resto de paths con el método que sea.
+	from django.contrib import admin
+from django.urls import path
+from django.contrib import admin
+from django.urls import path
+from App1 import Views
+
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', views.hello),
+    path('about/', Views.about),
+    
+]

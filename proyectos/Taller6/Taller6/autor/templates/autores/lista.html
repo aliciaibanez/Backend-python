@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Autores</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #fff;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .crear-autor {
+      display: inline-block;
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      margin-bottom: 20px;
+    }
+
+    .crear-autor:hover {
+      background-color: #45a049;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    li {
+      background-color: #f9f9f9;
+      margin-bottom: 10px;
+      padding: 12px 15px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    li a {
+      text-decoration: none;
+      color: #4CAF50;
+      margin-left: 10px;
+      font-weight: bold;
+    }
+
+    li a:hover {
+      text-decoration: underline;
+    }
+
+    .acciones {
+      display: flex;
+      gap: 10px;
+    }
+
+    .no-autores {
+      text-align: center;
+      color: #777;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Lista de Autores</h1>
+
+    <a href="{% url 'autor_form' %}" class="crear-autor">Crear Nuevo Autor</a>
+
+    <ul>
+      {% for autor in autores %}
+        <li>
+          <span>
+            <a href="{% url 'detalle_autor' autor.id %}">{{ autor.nombre }} {{ autor.apellido }}</a>
+          </span>
+          <span class="acciones">
+            <a href="{% url 'autor_form' autor.id %}">Editar</a>
+            <a href="{% url 'borrar_autor' autor.id %}">Borrar</a>
+          </span>
+        </li>
+      {% empty %}
+        <li class="no-autores">No hay autores.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>

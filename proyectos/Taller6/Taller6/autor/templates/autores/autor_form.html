@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>{% if autor %}Editar Autor{% else %}Crear Nuevo Autor{% endif %}</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+      color: #555;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    select[multiple] {
+      height: 120px;
+    }
+
+    p {
+      font-size: 12px;
+      color: #777;
+      margin-top: -15px;
+      margin-bottom: 20px;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #4CAF50;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>
+    {% if autor %}
+      Editar Autor: {{ autor.nombre }} {{ autor.apellido }}
+    {% else %}
+      Crear Nuevo Autor
+    {% endif %}
+  </h1>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <!-- Nombre del autor -->
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" name="nombre" 
+           value="{% if autor %}{{ autor.nombre }}{% endif %}" required>
+
+    <!-- Apellido del autor -->
+    <label for="apellido">Apellido:</label>
+    <input type="text" id="apellido" name="apellido" 
+           value="{% if autor %}{{ autor.apellido }}{% endif %}" required>
+
+    <!-- Fecha de nacimiento -->
+    <label for="fecha_nacimiento">Fecha de Nacimiento:</label>
+    <input type="date" id="fecha_nacimiento" name="fecha_nacimiento"
+           value="{% if autor and autor.fecha_nacimiento %}{{ autor.fecha_nacimiento|date:'Y-m-d' }}{% endif %}">
+
+    <!-- Librois -->
+    <label for="libros">Libros:</label>
+    <select name="libros" id="libros" multiple>
+      {% for libro in libros %}
+        <option value="{{ libro.id }}"
+          {% if autor and libro.autor == autor %}
+            selected
+          {% endif %}
+        >
+          {{ libro.titulo }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <input type="submit" 
+           value="{% if autor %}Actualizar Autor{% else %}Guardar Autor{% endif %}">
+  </form>
+
+  <a href="{% if autor %}{% url 'detalle_autor' autor.id %}{% else %}{% url 'lista_autores' %}{% endif %}">Cancelar</a>
+</div>
+</body>
+</html>

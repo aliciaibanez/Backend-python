@@ -1,0 +1,37 @@
+Directorio vacio -> terminal -> py -m venv venv 
+entro en .\venv\Scripts\activate si sale error Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+Saldrá en consola (venv) y el directorio.
+pip install django
+django-admin startproject proyecto1 .
+CREAR requirements.txt EN MISMO NIVEL QUE MANAGE.PY, dentro, django==5.2.7
+pip install -r.\requirements.txt
+python manage.py startapp libros
+
+_________________________________________________________________________________________________________________
+Instrucción para ejececutar servidor -> py .\manage.py runserver 8080
+Para cerrar la sesión ctrl + C
+http://127.0.0.1:8000/admin/ -> Me pedirá usuario y contraseña. En la terminal sale en rojo algo de migrate. paro
+el servidor, pongo eso del migrate y luego el run.
+Para crear user y pass python manage.py createsuperuser. Yo puse root y root.
+En settings.py cambiar idioma a es-es
+en views crear los def para que devuelva cosas
+urls.py
+
+
+
+
+-settings.py
+	SECRET_KEY = Se evitan problemas de seguridad, pero HAY QUE CAMBIARLA
+	DEBUG = TRUE si no lo tenemos nos va a dar un error que no sabremos dónde estará
+	ALLOWED_HOST = [] para indicar qué equipos y servidore pueden lanzar la aplicación
+	INSTALLED_APPS = [] Cada vez que hagamos una app la registraremos.
+	ROOT_URLCONF = Donde va a buscar las urls del proyexto
+	TEMPLATES = [] Plantillas
+	DATABASES = {} Por defecto trabaja con sqlite3 (el programa crea por defecto el archivo).
+	LANGUAGE_CODE = 'es-es'(o el que sea)
+	Luego fechas y horas.
+	STATIC_URL = 'static/'  es todo aqullo que no cambia. Lo busca en esa base.
+
+-urlns.py -> Aquí van los Endpoints.
+	urlspatterns = [] ejemplo patch('admin/'
+	

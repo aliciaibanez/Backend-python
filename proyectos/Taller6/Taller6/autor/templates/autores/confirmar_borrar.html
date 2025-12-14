@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar Borrado de Autor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #c0392b;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        form input[type="submit"] {
+            background-color: #c0392b;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        form input[type="submit"]:hover {
+            background-color: #a93226;
+        }
+
+        a {
+            display: inline-block;
+            text-decoration: none;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Confirmar Borrado</h1>
+    <p>¿Estás seguro que quieres eliminar a: "{{ autor.nombre }} {{ autor.apellido }}"?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="submit" value="Sí, Eliminar">
+    </form>
+
+    <a href="{% url 'detalle_autor' autor.id %}">Cancelar</a>
+</div>
+</body>
+</html>

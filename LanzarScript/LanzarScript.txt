@@ -1,0 +1,83 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. Todos los derechos reservados.
+
+Instale la versión más reciente de PowerShell para obtener nuevas características y mejoras. https://aka.ms/PSWindows
+
+PS C:\WINDOWS\system32> cd "C:\Users\Usuario\Downloads"
+PS C:\Users\Usuario\Downloads> ./proyectoDjango.Pablo 1.ps1
+./proyectoDjango.Pablo : El término './proyectoDjango.Pablo' no se reconoce como nombre de un cmdlet, función, archivo
+de script o programa ejecutable. Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso,
+compruebe que dicha ruta es correcta e inténtelo de nuevo.
+En línea: 1 Carácter: 1
++ ./proyectoDjango.Pablo 1.ps1
++ ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (./proyectoDjango.Pablo:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\Usuario\Downloads> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+Cambio de directiva de ejecución
+La directiva de ejecución te ayuda a protegerte de scripts en los que no confías. Si cambias dicha directiva, podrías
+exponerte a los riesgos de seguridad descritos en el tema de la Ayuda about_Execution_Policies en
+https:/go.microsoft.com/fwlink/?LinkID=135170. ¿Quieres cambiar la directiva de ejecución?
+[S] Sí  [O] Sí a todo  [N] No  [T] No a todo  [U] Suspender  [?] Ayuda (el valor predeterminado es "N"): o
+PS C:\Users\Usuario\Downloads> ./proyectoDjango.Pablo1.ps1
+./proyectoDjango.Pablo : El término './proyectoDjango.Pablo' no se reconoce como nombre de un cmdlet, función, archivo
+de script o programa ejecutable. Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso,
+compruebe que dicha ruta es correcta e inténtelo de nuevo.
+En línea: 1 Carácter: 1
++ ./proyectoDjango.Pablo 1.ps1
++ ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (./proyectoDjango.Pablo:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\Usuario\Downloads> proyectoDjango.Pablo 1.ps1
+proyectoDjango.Pablo : El término 'proyectoDjango.Pablo' no se reconoce como nombre de un cmdlet, función, archivo de
+script o programa ejecutable. Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso,
+compruebe que dicha ruta es correcta e inténtelo de nuevo.
+En línea: 1 Carácter: 1
++ proyectoDjango.Pablo 1.ps1
++ ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (proyectoDjango.Pablo:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\Usuario\Downloads> & '.\proyectoDjango.Pablo.ps1'
+
+
+powershell.exe -ExecutionPolicy Bypass -File ".\proyectoDjango.Pablo.ps1"
+
+Modo de ejecucion INTERACTIVO activado.
+Por favor, introduce la ruta COMPLETA del directorio del proyecto:: C:\Users\Usuario\Desktop\Alicia\2. DAM\8. Backend\python\DjangoTalleres
+---
+Directorio del proyecto verificado: 'C:\Users\Usuario\Desktop\Alicia\2. DAM\8. Backend\python\DjangoTalleres'
+---
+Comprobando la existencia del entorno virtual (venv)...
+ADVERTENCIA: El directorio 'venv' NO fue encontrado. Procediendo a crearlo...
+Entorno virtual creado con exito en: C:\Users\Usuario\Desktop\Alicia\2. DAM\8. Backend\python\DjangoTalleres\venv
+---
+Actualizando pip a la ultima version...
+'pip' actualizado correctamente.
+---
+Activando el entorno virtual...
+Entorno virtual 'venv' ACTIVADO correctamente.
+---
+Creando requirements.txt e instalando Django...
+Creado requirements.txt con 'django==5.2.7'.
+Ejecutando pip install -r requirements.txt...
+
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+---
+Instalacion de Django completada con exito.
+Por favor, introduce el NOMBRE del proyecto Django (ej. MiSitioWeb):: biblioteca
+Creando el proyecto Django 'biblioteca'...
+---
+Proyecto 'biblioteca' inicializado con exito en: C:\Users\Usuario\Desktop\Alicia\2. DAM\8. Backend\python\DjangoTalleres\biblioteca
+--------------------------------------------------------
+(venv) PS C:\Users\Usuario\Desktop\Alicia\2. DAM\8. Backend\python\DjangoTalleres> code .
+(venv) PS C:\Users\Usuario\Desktop\Alicia\2. DAM\8. Backend\python\DjangoTalleres>
+
+
+
+
+
